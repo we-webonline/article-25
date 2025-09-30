@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+    --green: #4CAF50;
+    --red: #F44336;
+    --blue: #2196F3;
+    --bg-gradient: linear-gradient(109.6deg, rgb(80, 35, 217) 11.2%, rgb(217, 35, 189) 91.1%);
+}
+
+body {
+    background: var(--bg-gradient);
+    font-family: 'VT323', monospace;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Center content vertically */
+}
+
+.search-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.search-box {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 600px; /* Limit width for larger screens */
+    text-align: center;
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.logo {
+    height: 50px;
+}
+
+h1 {
+    font-weight: bold;
+    color: #22223B;
+    margin: 0;
+    font-size: 2em;
+}
+
+input, button {
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #C9ADA7;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 5px 0;
+}
+
+.search-btn {
+    background: linear-gradient(to right, #0077ff, #ff00ff); /* Artsy gradient */
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.search-btn:hover {
+    transform: scale(1.1);
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.result-card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.result-card:hover {
+    transform: translateY(-5px);
+}
+
+.home-btn {
+    height: 40px;
+    width: 140px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 8px 16px;
+    font-size: 16px;
+    background: linear-gradient(to right, #0077ff, #ff00ff);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.home-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Responsive Design */
+
+/* Phones (< 600px) */
+@media screen and (max-width: 600px) {
+    .search-box {
+        padding: 15px;
+        max-width: 90%;
+    }
+    .logo {
+        height: 40px;
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    input, .search-btn {
+        font-size: 12px;
+        padding: 8px;
+    }
+    .card-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    .result-card {
+        padding: 10px;
+    }
+    .home-btn {
+        top: 15px;
+        left: 15px;
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+}
+
+/* Tablets (600px–900px) */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+    .search-box {
+        padding: 20px;
+        max-width: 80%;
+    }
+    .logo {
+        height: 45px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    input, .search-btn {
+        font-size: 13px;
+        padding: 9px;
+    }
+    .card-container {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+    }
+    .home-btn {
+        font-size: 15px;
+        padding: 7px 14px;
+    }
+}
+
+/* Laptops (901px–1200px) */
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+    .search-box {
+        max-width: 700px;
+    }
+    .logo {
+        height: 48px;
+    }
+    h1 {
+        font-size: 1.9em;
+    }
+    input, .search-btn {
+        font-size: 14px;
+    }
+    .card-container {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+}
+
+/* Desktops (> 1200px) */
+@media screen and (min-width: 1201px) {
+    /* Default styles apply */
+}
+
+/* Very small screens (< 400px) */
+@media screen and (max-width: 400px) {
+    body {
+        padding: 0 10px;
+    }
+    .search-box {
+        padding: 10px;
+        max-width: 95%;
+    }
+    .logo {
+        height: 35px;
+    }
+    h1 {
+        font-size: 1.2em;
+    }
+    input, .search-btn {
+        font-size: 11px;
+        padding: 6px;
+    }
+    .card-container {
+        margin-top: 10px;
+    }
+    .home-btn {
+        top: 10px;
+        left: 10px;
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+}

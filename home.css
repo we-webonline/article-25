@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+    --green: #4CAF50;
+    --red: #F44336;
+    --blue: #2196F3;
+    --bg-gradient: linear-gradient(109.6deg, rgb(80, 35, 217) 11.2%, rgb(217, 35, 189) 91.1%);
+}
+
+body {
+    background: var(--bg-gradient);
+    color: #222;
+    min-height: 100vh;
+    font-family: 'VT323', monospace;
+    margin: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.2); /* Semi-transparent for artsy feel */
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    height: 50px;
+}
+
+h1, h2, h3 {
+    font-weight: bold;
+    margin: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 8px 16px;
+    background: linear-gradient(to right, #0077ff, #ff00ff);
+    border-radius: 6px;
+    transition: transform 0.2s;
+}
+
+.navbar a:hover {
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    background: white;
+}
+
+.results {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.result-box {
+    width: 200px; /* Half of original 200px */
+    height: 150px; /* Half of original 300px */
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.result-box:hover {
+    transform: rotate(2deg) scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+
+.medal {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 5px;
+}
+
+.carousel-container {
+    width: 900px;
+    overflow: hidden;
+    margin: 20px 0;
+    position: relative;
+    margin-left: 330px; 
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-track img {
+    width: 900px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #370c5d;
+}
+
+/* Responsive Design */
+
+/* Phones (< 600px) */
+@media screen and (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .logo-title {
+        flex-direction: row;
+        gap: 8px;
+    }
+    .logo {
+        height: 40px;
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    .navbar {
+        display: none;
+        width: 100%;
+    }
+    .navbar.active {
+        display: block;
+    }
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    .navbar a {
+        font-size: 16px;
+        padding: 6px 12px;
+        width: 100%;
+        text-align: center;
+    }
+    .hamburger {
+        display: flex;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+    }
+    .results {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    .result-box {
+        width: 80px;
+        height: 120px;
+        padding: 8px;
+    }
+    .result-box h3 {
+        font-size: 14px;
+    }
+    .result-box p {
+        font-size: 12px;
+    }
+    .medal {
+        width: 25px;
+        height: 25px;
+    }
+    .carousel-track img {
+        height: 200px;
+    }
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+/* Tablets (600px–900px) */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+    .logo {
+        height: 45px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    .navbar a {
+        font-size: 17px;
+        padding: 7px 14px;
+    }
+    .results {
+        gap: 15px;
+    }
+    .result-box {
+        width: 90px;
+        height: 135px;
+        padding: 9px;
+    }
+    .result-box h3 {
+        font-size: 16px;
+    }
+    .result-box p {
+        font-size: 14px;
+    }
+    .medal {
+        width: 28px;
+        height: 28px;
+    }
+    .carousel-track img {
+        height: 250px;
+    }
+}
+
+/* Laptops (901px–1200px) */
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+    .logo {
+        height: 48px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    .navbar a {
+        font-size: 18px;
+        padding: 8px 16px;
+    }
+    .results {
+        gap: 18px;
+    }
+    .result-box {
+        width: 95px;
+        height: 140px;
+    }
+    .carousel-track img {
+        height: 280px;
+    }
+}
+
+/* Desktops (> 1200px) */
+@media screen and (min-width: 1201px) {
+    /* Default styles apply */
+}
+
+/* Very small screens (< 400px) */
+@media screen and (max-width: 400px) {
+    body {
+        padding: 0 10px;
+    }
+    .logo {
+        height: 35px;
+    }
+    h1 {
+        font-size: 1.2em;
+    }
+    .carousel-track img {
+        height: 180px;
+    }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link rel="stylesheet" href="result.css">
+</head>
+<body>
+    <header>
+        <div class="logo-title">
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1>College Fest</h1>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="teams" id="teams"></section>
+    <div class="carousel-container">
+        <div class="carousel-track" id="toppers-track"></div>
+        <div class="carousel-dots">
+            <span class="dot" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+        </div>
+    </div>
+    <div class="search-box">
+        <p>Search your result</p>
+        <button class="search-btn" onclick="window.location.href='search.html'">Go to Search</button>
+    </div>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="result.js"></script>
+</body>
+</html>

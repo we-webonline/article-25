@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Fest Home</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <header>
+        <div class="logo-title">
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1>College Fest</h1>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="result.html">View Full Results</a></li>
+                <li><a href="https://t.me/yourchannel">Gallery</a></li> <!-- Replace with your Telegram link -->
+                <li><a href="search.html">Search Results</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="admin.html">Admin (Login Required)</a></li>
+            </ul><!-- Test deploy -->
+        </nav>
+    </header>
+    <div class="carousel-container" id="carousel">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <div class="carousel-dots">
+            <span class="dot" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+            <span class="dot" data-index="4"></span>
+        </div>
+    </div>
+    <div class="results" id="results"></div>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="home.js"></script>
+</body>
+</html>

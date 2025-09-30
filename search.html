@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="search.css">
+</head>
+<body>
+    <button class="home-btn" onclick="window.location.href='home.html'">Back to Home</button>
+    <div class="search-container">
+        <div class="search-box">
+            <div class="logo-title">
+                <img src="logo.png" alt="Logo" class="logo">
+                <h1>College Fest</h1>
+            </div>
+            <input type="text" id="searchInput" placeholder="Enter Name or Code">
+            <button class="search-btn" onclick="searchCandidate()">Search</button>
+        </div>
+        <div id="searchResults" class="card-container"></div>
+    </div>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="search.js"></script>
+</body>
+</html>

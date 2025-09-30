@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+    --green: #4CAF50;
+    --red: #F44336;
+    --blue: #2196F3;
+    --bg-gradient: linear-gradient(109.6deg, rgb(80, 35, 217) 11.2%, rgb(217, 35, 189) 91.1%);
+    --color1: #dcb434; /* Gold */
+    --color2: #ffffff; /* White */
+    --color3: #fccc53; /* Light Gold */
+    --color4: #3b4546; /* Dark Gray */
+    --color5: #70443c; /* Brown */
+}
+
+body {
+    background: var(--bg-gradient);
+    color: #22223B;
+    font-family: 'VT323', monospace;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+    margin-top: 10px;
+}
+
+.logo {
+    height: 50px;
+}
+
+h1, h2, h3 {
+    font-weight: bold;
+    color: white;
+    margin: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 8px 16px;
+    background: linear-gradient(to right, #0077ff, #ff00ff);
+    border-radius: 6px;
+    transition: transform 0.2s;
+}
+
+.navbar a:hover {
+    transform: scale(1.1);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    background: white;
+}
+
+.schedule-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px auto;
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.schedule-card {
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s;
+}
+
+.schedule-card:hover {
+    transform: scale(1.05);
+}
+
+.schedule-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.schedule-card p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.home-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    height: 40px;
+    width: 140px;
+    font-size: 16px;
+    background: linear-gradient(to right, #0077ff, #ff00ff);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.home-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Responsive Design */
+
+/* Phones (< 600px) */
+@media screen and (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+    .logo-title {
+        gap: 8px;
+    }
+    .logo {
+        height: 40px;
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    .navbar {
+        display: none;
+        width: 100%;
+    }
+    .navbar.active {
+        display: block;
+    }
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    .navbar a {
+        font-size: 16px;
+        padding: 6px 12px;
+        width: 100%;
+        text-align: center;
+    }
+    .hamburger {
+        display: flex;
+    }
+    .schedule-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 15px;
+    }
+    .schedule-card {
+        padding: 15px;
+    }
+    .schedule-card h3 {
+        font-size: 16px;
+    }
+    .schedule-card p {
+        font-size: 12px;
+    }
+    .home-btn {
+        top: 15px;
+        left: 15px;
+        height: 35px;
+        width: 120px;
+        font-size: 14px;
+    }
+}
+
+/* Tablets (600px–900px) */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+    .logo {
+        height: 45px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    .navbar a {
+        font-size: 17px;
+        padding: 7px 14px;
+    }
+    .schedule-cards {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 18px;
+    }
+    .schedule-card {
+        padding: 18px;
+    }
+    .schedule-card h3 {
+        font-size: 17px;
+    }
+    .schedule-card p {
+        font-size: 13px;
+    }
+    .home-btn {
+        height: 38px;
+        width: 130px;
+    }
+}
+
+/* Laptops (901px–1200px) */
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+    .logo {
+        height: 48px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    .navbar a {
+        font-size: 18px;
+    }
+    .schedule-cards {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+}
+
+/* Desktops (> 1200px) */
+@media screen and (min-width: 1201px) {
+    /* Default styles apply */
+}
+
+/* Very small screens (< 400px) */
+@media screen and (max-width: 400px) {
+    body {
+        padding: 0 10px;
+    }
+    .logo {
+        height: 35px;
+    }
+    h1 {
+        font-size: 1.2em;
+    }
+    .schedule-cards {
+        gap: 10px;
+    }
+    .schedule-card {
+        padding: 10px;
+    }
+    .schedule-card h3 {
+        font-size: 14px;
+    }
+    .schedule-card p {
+        font-size: 11px;
+    }
+    .home-btn {
+        top: 10px;
+        left: 10px;
+        height: 30px;
+        width: 100px;
+        font-size: 12px;
+    }
+}

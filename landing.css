@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  --green: #4CAF50;
+  --red: #F44336;
+  --blue: #2196F3;
+  --bg-gradient: linear-gradient(109.6deg, rgb(60, 25, 162) 11.2%, rgb(162, 25, 141) 91.1%); /* Darkened gradient */
+}
+
+body {
+  background: var(--bg-gradient);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: 'VT323', monospace;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.logo {
+  height: 100px; /* Default for desktop */
+  max-width: 80%; /* Prevent overflow */
+  margin-top: 30px;
+}
+
+h1, h2, h3 {
+  font-weight: bold;
+  color: #FFFFFF;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  margin-top: 100px;
+  font-size: 6.5em; /* Default for desktop */
+  text-align: center;
+}
+
+.celebrate-btn {
+  padding: 15px 30px;
+  font-size: 20px;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  margin-top: 200px;
+}
+
+.celebrate-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive Design */
+
+/* Small screens (phones, < 600px) */
+@media screen and (max-width: 600px) {
+  .logo {
+    height: 60px; /* Smaller logo */
+    max-width: 90%;
+  }
+  h1 {
+    font-size: 1.5em; /* Smaller font */
+    margin-top: 8px;
+  }
+  .celebrate-btn {
+    padding: 10px 20px;
+    font-size: 16px; /* Smaller button text */
+    margin-bottom: 15px;
+  }
+  header {
+    margin-top: 10px;
+  }
+}
+
+/* Medium screens (tablets, 600px–900px) */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .logo {
+    height: 80px; /* Medium logo */
+    max-width: 85%;
+    margin-top: 40px;
+  }
+  h1 {
+    font-size: 2em;
+    margin-top: 400px;
+  }
+  .celebrate-btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin-top: 200px;
+  }
+  header {
+    margin-top: 15px;
+  }
+}
+
+/* Large screens (PC half-screen, 901px–1200px) */
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+  .logo {
+    height: 90px; /* Slightly smaller than full desktop */
+    max-width: 80%;
+  }
+  h1 {
+    font-size: 2.2em;
+    margin-top: 10px;
+  }
+  .celebrate-btn {
+    padding: 14px 28px;
+    font-size: 19px;
+    margin-bottom: 18px;
+  }
+  header {
+    margin-top: 15px;
+  }
+}
+
+/* Extra large screens (> 1200px, full desktop) */
+@media screen and (min-width: 1201px) {
+  /* Default styles from above apply */
+  .logo {
+    height: 100px;
+  }
+  h1 {
+    font-size: 2.5em;
+  }
+  .celebrate-btn {
+    padding: 15px 30px;
+    font-size: 20px;
+  }
+}
+
+/* Ensure no overflow on very small screens */
+@media screen and (max-width: 400px) {
+  body {
+    padding: 0 10px; /* Add side padding for very small screens */
+  }
+  .logo {
+    height: 50px; /* Even smaller for tiny screens */
+  }
+  h1 {
+    font-size: 1.2em;
+  }
+  .celebrate-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}

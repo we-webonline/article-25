@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <div class="logo-title">
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1>College Fest Admin</h1>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="result.html">Results</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <div id="loginForm">
+            <input type="text" id="id" placeholder="ID">
+            <input type="password" id="pass" placeholder="Password">
+            <button id="loginBtn" class="action-btn">Login</button>
+        </div>
+        <div id="adminContent" style="display:none;">
+            <h2>Add Candidate Result</h2>
+            <form id="resultForm">
+                <input type="hidden" id="resultEditId" value="">
+                <input type="text" id="studentName" placeholder="Student Name" required>
+                <input type="text" id="studentCode" placeholder="Student Code" required>
+                <input type="text" id="program" placeholder="Program Name" required>
+                <input type="text" id="class" placeholder="Class" required>
+                <select id="team"></select>
+                <select id="prize">
+                    <option value="NONE">NONE</option>
+                    <option value="I">I</option>
+                    <option value="II">II</option>
+                    <option value="III">III</option>
+                </select>
+                <select id="grade">
+                    <option value="NONE">NONE</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                </select>
+                <button type="submit" id="resultSubmitBtn" class="action-btn">Add Result</button>
+            </form>
+            <h2>Bulk Upload (CSV for Results)</h2>
+            <input type="file" id="csvFile" accept=".csv">
+            <button onclick="uploadCSV()" class="action-btn">Upload CSV</button>
+            <h2>Add Team</h2>
+            <form id="teamForm">
+                <input type="hidden" id="teamEditId" value="">
+                <input type="text" id="teamName" placeholder="Team Name" required>
+                <input type="number" id="teamPoints" placeholder="Points" required>
+                <select id="teamColor">
+                    <option value="#4CAF50">Green</option>
+                    <option value="#F44336">Red</option>
+                    <option value="#2196F3">Blue</option>
+                </select>
+                <button type="submit" id="teamSubmitBtn" class="action-btn">Add Team</button>
+            </form>
+            <h2>Add Category Topper</h2>
+            <form id="topperForm">
+                <input type="hidden" id="topperEditId" value="">
+                <input type="text" id="candidate" placeholder="Candidate Name" required>
+                <input type="text" id="category" placeholder="Category" required>
+                <input type="text" id="topperTeam" placeholder="Team" required>
+                <input type="text" id="topperTeamColor" placeholder="Team Color Hex" required>
+                <button type="submit" id="topperSubmitBtn" class="action-btn">Add Topper</button>
+            </form>
+           <h2>Add Carousel Image URL (Limit to 15)</h2>
+            <input type="text" id="imageUrl" placeholder="Image URL (e.g., https://example.com/img.jpg)">
+            <button onclick="addCarouselImage()" class="action-btn">Add URL</button>
+            <h2>Add Schedule</h2>
+            <form id="scheduleForm">
+                <input type="hidden" id="scheduleEditId" value="">
+                <select id="schedCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="bidaya">Bidaya</option>
+                    <option value="thaniya">Thaniya</option>
+                    <option value="thanawiyya">Thanawiyya</option>
+                    <option value="aaliya">Aaliya</option>
+                    <option value="kulliyyah">Kulliyyah</option>
+                </select>
+                <input type="text" id="programName" placeholder="Program Name" required>
+                <input type="text" id="venue" placeholder="Venue" required>
+                <input type="text" id="time" placeholder="Time" required>
+                <button type="submit" id="scheduleSubmitBtn" class="action-btn">Add Schedule</button>
+            </form>
+            <h2>Bulk Upload (CSV for Schedule)</h2>
+            <input type="file" id="scheduleCsvFile" accept=".csv">
+            <button onclick="uploadScheduleCSV()" class="action-btn">Upload Schedule CSV</button>
+            <h2>All Results</h2>
+            <table id="resultsTable">
+                <thead><tr><th>Name</th><th>Code</th><th>Program</th><th>Class</th><th>Team</th><th>Prize</th><th>Grade</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <h2>All Teams</h2>
+            <table id="teamsTable">
+                <thead><tr><th>Name</th><th>Points</th><th>Color</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <h2>All Toppers</h2>
+            <table id="toppersTable">
+                <thead><tr><th>Candidate</th><th>Category</th><th>Team</th><th>Color</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <h2>All Schedules</h2>
+            <table id="scheduleTable">
+                <thead><tr><th>Category</th><th>Program</th><th>Venue</th><th>Time</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
